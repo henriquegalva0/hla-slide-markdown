@@ -354,13 +354,13 @@ html, body {
 
 .polaroid img {
     display: block;
-    object-fit: contain;
-    background: #fafafa;
+    width: auto;
+    height: auto;
 }
 
 .polaroid-single img {
-    width: 420px;
-    height: 315px;
+    max-width: 420px;
+    max-height: 315px;
 }
 
 .polaroid-grid {
@@ -372,8 +372,8 @@ html, body {
 }
 
 .polaroid-grid .polaroid img {
-    width: 200px;
-    height: 150px;
+    max-width: 200px;
+    max-height: 150px;
 }
 
 .slide.intro .slide-title,
