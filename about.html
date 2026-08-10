@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre - SlideMD</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-left">
+            <img src="assets/images/logo.svg" alt="SlideMD logo" class="app-logo">
+            <h1 class="app-title">SlideMD</h1>
+            <nav class="app-nav">
+                <a href="index.html">Editor</a>
+                <a href="about.html" class="active">Sobre</a>
+                <a href="contact.html">Contato</a>
+            </nav>
+        </div>
+        <div class="header-right"></div>
+    </header>
+
+    <main class="page-content">
+        <h1>Sobre o SlideMD</h1>
+        <p>
+            O <strong>SlideMD</strong> é uma plataforma web estática que transforma
+            markdown em apresentações de slides. Basta escrever o conteúdo seguindo
+            o template de markdown e o sistema gera automaticamente uma apresentação
+            padronizada, pronta para exportação em <strong>PDF</strong> e <strong>PPTX</strong>.
+        </p>
+
+        <h2>Para que serve?</h2>
+        <p>
+            Apresentações manuais consomem tempo e dificultam a padronização visual.
+            O SlideMD resolve isso permitindo que todo o conteúdo seja escrito em
+            markdown — um formato de texto simples — e automaticamente transformado
+            em slides com layout consistente, cores padronizadas e posicionamento
+            alternado entre os elementos.
+        </p>
+
+        <h2>Principais Recursos</h2>
+        <ul>
+            <li><strong>Editor com pré-visualização ao vivo</strong> — escreva markdown à esquerda e veja os slides à direita</li>
+            <li><strong>Layout automático</strong> — títulos, subtítulos, textos, listas e imagens são posicionados automaticamente</li>
+            <li><strong>Alternância de colunas</strong> — subtítulos e imagens trocam de lado a cada slide</li>
+            <li><strong>Imagens estilo polaroid</strong> — largura e altura travadas, com redimensionamento automático em grade para múltiplas imagens</li>
+            <li><strong>Slide de encerramento automático</strong> — "Obrigado! / Alguma dúvida?" é gerado sozinho, reutilizando os créditos do slide de abertura</li>
+            <li><strong>Marcas d'água e numeração</strong> — "CEIA - HLAGyn" no canto superior esquerdo e número da página no canto inferior direito de todos os slides</li>
+            <li><strong>Exportação PDF e PPTX</strong> — sem limite de páginas</li>
+            <li><strong>Compatível com GitHub Pages</strong> — hospede gratuitamente</li>
+        </ul>
+
+        <h2>Tema Padrão</h2>
+        <ul>
+            <li>Títulos em <strong>azul</strong></li>
+            <li>Subtítulos em <strong>azul claro</strong></li>
+            <li>Textos em <strong>azul escuro quase preto</strong></li>
+            <li>Listas em <strong>azul escuro</strong></li>
+            <li>Fundo <strong>branco</strong> em todos os slides</li>
+        </ul>
+
+        <h2>Como começar</h2>
+        <p>
+            Abra o <a href="index.html">editor</a>, clique em <strong>"Inserir Template"</strong>
+            para ver um exemplo completo, ou consulte o <code>MARKDOWN_TEMPLATE.md</code>
+            para aprender todas as regras de formatação.
+        </p>
+
+        <h2>Tecnologias</h2>
+        <ul>
+            <li>HTML, CSS e JavaScript puros (sem build, sem dependências locais)</li>
+            <li><a href="https://github.com/markedjs/marked" target="_blank" rel="noopener">marked.js</a> — renderização de markdown</li>
+            <li><a href="https://html2canvas.hertzen.com/" target="_blank" rel="noopener">html2canvas</a> — captura de slides para PDF</li>
+            <li><a href="https://github.com/parallax/jsPDF" target="_blank" rel="noopener">jsPDF</a> — geração de PDF</li>
+            <li><a href="https://github.com/gitbrent/PptxGenJS" target="_blank" rel="noopener">PptxGenJS</a> — geração de PPTX</li>
+        </ul>
+    </main>
+</body>
+</html>
