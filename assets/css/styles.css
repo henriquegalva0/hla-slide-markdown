@@ -376,8 +376,8 @@ html, body {
     height: 150px;
 }
 
-.slide-intro .slide-title,
-.slide-outro .slide-title {
+.slide.intro .slide-title,
+.slide.outro .slide-title {
     position: absolute;
     top: 50%;
     left: 0;
@@ -388,8 +388,8 @@ html, body {
     width: 100%;
 }
 
-.slide-intro .slide-subtitle,
-.slide-outro .slide-subtitle {
+.slide.intro .slide-subtitle,
+.slide.outro .slide-subtitle {
     position: absolute;
     top: calc(50% + 50px);
     left: 0;
@@ -399,8 +399,8 @@ html, body {
     width: 100%;
 }
 
-.slide-intro .slide-footer,
-.slide-outro .slide-footer {
+.slide.intro .slide-footer,
+.slide.outro .slide-footer {
     position: absolute;
     bottom: 50px;
     left: 0;

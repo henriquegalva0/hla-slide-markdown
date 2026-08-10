@@ -400,17 +400,10 @@
         const availW = container.clientWidth - 48;
         const availH = container.clientHeight - 48;
         const scale = Math.min(availW / SLIDE_WIDTH, availH / SLIDE_HEIGHT, 1);
+        slideStage.style.width = SLIDE_WIDTH + 'px';
+        slideStage.style.height = SLIDE_HEIGHT + 'px';
         slideStage.style.transform = 'scale(' + scale + ')';
-        slideStage.style.transformOrigin = 'center center';
-        const wrappers = slideStage.querySelectorAll('.slide-wrapper');
-        wrappers.forEach(w => {
-            if (w.classList.contains('active')) {
-                w.style.transform = 'scale(' + scale + ')';
-                w.style.transformOrigin = 'top left';
-                w.style.width = SLIDE_WIDTH + 'px';
-                w.style.height = SLIDE_HEIGHT + 'px';
-            }
-        });
+        slideStage.style.transformOrigin = 'top left';
     }
 
     function render() {
@@ -522,6 +515,18 @@
         });
     }
 
+    function waitForImages(container) {
+        const imgs = container.querySelectorAll('img');
+        if (imgs.length === 0) return Promise.resolve();
+        return Promise.all(Array.from(imgs).map(img => {
+            if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+            return new Promise(resolve => {
+                img.onload = () => resolve();
+                img.onerror = () => resolve();
+            });
+        }));
+    }
+
     async function exportPdf() {
         if (slidesData.length === 0) {
             showStatus('Nada para exportar. Escreva markdown primeiro.', 'error');
@@ -529,6 +534,15 @@
         }
         btnExportPdf.disabled = true;
         showStatus('Gerando PDF...', '');
+
+        const offscreen = document.createElement('div');
+        offscreen.style.position = 'fixed';
+        offscreen.style.left = '-99999px';
+        offscreen.style.top = '0';
+        offscreen.style.width = SLIDE_WIDTH + 'px';
+        offscreen.style.height = SLIDE_HEIGHT + 'px';
+        offscreen.style.overflow = 'hidden';
+        document.body.appendChild(offscreen);
 
         try {
             const { jsPDF } = window.jspdf;
@@ -538,16 +552,15 @@
                 format: [SLIDE_WIDTH, SLIDE_HEIGHT]
             });
 
-            const wrappers = slideStage.querySelectorAll('.slide-wrapper');
-            for (let i = 0; i < wrappers.length; i++) {
-                const wrapper = wrappers[i];
-                const isActive = wrapper.classList.contains('active');
-                wrapper.style.transform = '';
-                wrapper.classList.add('active');
-                wrapper.style.display = 'block';
-
+            for (let i = 0; i < slidesData.length; i++) {
+                offscreen.innerHTML = '';
+                const wrapper = renderSlideHTML(slidesData[i], i, slidesData.length);
                 const slideEl = wrapper.querySelector('.slide');
+                offscreen.appendChild(slideEl);
+
                 await document.fonts.ready;
+                await waitForImages(slideEl);
+
                 const canvas = await html2canvas(slideEl, {
                     width: SLIDE_WIDTH,
                     height: SLIDE_HEIGHT,
@@ -560,11 +573,6 @@
                 if (i > 0) pdf.addPage();
                 const imgData = canvas.toDataURL('image/jpeg', 0.95);
                 pdf.addImage(imgData, 'JPEG', 0, 0, SLIDE_WIDTH, SLIDE_HEIGHT);
-
-                if (!isActive) {
-                    wrapper.classList.remove('active');
-                    wrapper.style.display = '';
-                }
             }
 
             pdf.save('slidemd-apresentacao.pdf');
@@ -573,8 +581,8 @@
             console.error('PDF export error:', err);
             showStatus('Erro ao exportar PDF: ' + err.message, 'error');
         } finally {
+            document.body.removeChild(offscreen);
             btnExportPdf.disabled = false;
-            scalePreview();
         }
     }
 
